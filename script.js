@@ -8,7 +8,7 @@ function setLang(l) {
   root.lang = l;
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
   texts.forEach(e => e.textContent = e.dataset[l]);
-  document.title = l === 'ar' ? 'إبراهيم خالد' : 'Ibrahim Khaled';
+  document.title = l === 'ar' ? 'إبراهيم خالد' : 'Ibrahim Khalid';
   $('#lang').textContent = l === 'ar' ? 'English' : 'العربية';
   $('#lang').lang = l === 'ar' ? 'en' : 'ar';
 }

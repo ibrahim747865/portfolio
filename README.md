@@ -1,6 +1,6 @@
 # portfolio
 
-Personal website of Ibrahim Khaled, in Arabic and English. Plain HTML, CSS and JavaScript, with no build step.
+Personal website of Ibrahim Khalid, in Arabic and English. Plain HTML, CSS and JavaScript, with no build step.
 
 - `index.html`: the content. Arabic text is inside each element, its English version is in the `data-en` attribute.
 - `style.css`: the design, light and dark.
