@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إبراهيم خالد</title>
+<meta name="description" content="Ibrahim Khaled, software engineering: Python, Docker, CI/CD and observability. إبراهيم خالد، هندسة البرمجيات.">
+<meta property="og:title" content="Ibrahim Khaled | إبراهيم خالد">
+<meta property="og:description" content="Software engineering: Python, Docker, CI/CD and observability.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b8f5d0'/%3E%3Cpath d='M4 18h6l4-10 5 17 4-7h5' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// Set the language before the first paint. Order: ?lang=, last choice, Arabic.
+{
+  let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang') } catch {}
+  if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr' }
+}
+</script>
+</head>
+<!-- Arabic text is inside each element; its English version is in data-en. -->
+<body>
+<header>
+  <a class="name" href="#top" data-en="Ibrahim Khaled">إبراهيم خالد</a>
+  <nav>
+    <a href="#project" data-en="Project">المشروع</a>
+    <a href="#skills" data-en="Skills">المهارات</a>
+    <a href="#contact" data-en="Contact">التواصل</a>
+    <button id="lang" type="button" lang="en">English</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="intro">
+    <h1 data-en="Ibrahim Khaled">إبراهيم خالد</h1>
+    <p class="lead" data-en="I study software engineering. I build small services, package them, test them automatically, and make it easy to see what they are doing once they run.">أدرس هندسة البرمجيات. أبني خدمات صغيرة، وأجهّزها للتشغيل، وأختبرها تلقائيًا، وأجعل متابعة ما يحدث داخلها سهلة بعد تشغيلها.</p>
+    <p class="links">
+      <a class="btn" href="#project" data-en="See the project">شاهد المشروع</a>
+      <a href="https://github.com/ibrahim747865">GitHub</a>
+    </p>
+  </div>
+
+  <div class="demo">
+    <h2 data-en="Send a request and follow it">أرسل طلبًا وتابع مساره</h2>
+    <div class="send" dir="ltr">
+      <button type="button" data-r="0">GET /todos</button>
+      <button type="button" data-r="1">POST /todos</button>
+      <button type="button" data-r="2">GET /boom</button>
+    </div>
+    <svg id="map" viewBox="0 0 520 210" direction="ltr" role="img" aria-label="todo-app → Prometheus → Grafana; todo-app → Alloy → Loki → Grafana">
+      <path id="metrics" d="M100 105C140 105 130 45 180 45H340C390 45 380 105 420 105"/>
+      <path id="logs" d="M100 105C140 105 130 165 180 165H340C390 165 380 105 420 105"/>
+      <g id="nodes"></g>
+      <circle class="dot" r="7"/><circle class="dot" r="7"/>
+    </svg>
+    <dl dir="ltr">
+      <div><dt>2xx</dt><dd id="ok">0</dd></div>
+      <div><dt>5xx</dt><dd id="bad">0</dd></div>
+    </dl>
+    <pre id="log" dir="ltr" tabindex="0" aria-live="polite" aria-label="Log"></pre>
+    <p class="note" data-en="A simulation in your browser of my todo-observability project.">محاكاة داخل متصفحك لمشروعي todo-observability.</p>
+  </div>
+</section>
+
+<section id="project">
+  <h2 data-en="A to-do API you can see inside">واجهة برمجية للمهام تكشف ما يحدث داخلها</h2>
+  <p class="lead" data-en="My final project for the Software Deployment and Maintenance course. The app is deliberately small: the work is in everything around it, from the first push to searching its logs.">مشروعي النهائي في مقرر نشر البرمجيات وصيانتها. التطبيق صغير عن قصد، فالعمل الحقيقي في كل ما يحيط به: من أول push حتى البحث في السجلات.</p>
+  <ul class="figures">
+    <li><b>5</b><span data-en="containers started with one command">حاويات تعمل بأمر واحد</span></li>
+    <li><b>3</b><span data-en="pipeline stages: build, test, package">مراحل آلية: بناء، اختبار، تجهيز</span></li>
+    <li><b>5<small data-en=" s"> ث</small></b><span data-en="between Prometheus readings">بين كل قراءة وأخرى في Prometheus</span></li>
+  </ul>
+  <div class="cols">
+    <div><h3 data-en="Every push is checked">كل push يُفحص</h3>
+      <p data-en="GitHub Actions compiles the code, runs the pytest suite, then builds a Docker image tagged with the commit hash.">يتحقق GitHub Actions من سلامة الكود، ويشغّل اختبارات pytest، ثم يبني صورة Docker تحمل رقم الـ commit.</p></div>
+    <div><h3 data-en="Metrics show when">المقاييس تخبرك متى</h3>
+      <p data-en="Prometheus collects request counts and latency. A Grafana dashboard shows traffic, 95th percentile latency and server errors.">يجمع Prometheus عدد الطلبات وزمن الاستجابة، وتعرض لوحة Grafana حركة الطلبات وزمن استجابة المئين 95 وأخطاء الخادم.</p></div>
+    <div><h3 data-en="Logs show why">السجلات تخبرك لماذا</h3>
+      <p data-en="The app writes JSON logs. Alloy collects them and Loki stores them, so an error can be found by level or text.">يكتب التطبيق سجلات بصيغة JSON، فيجمعها Alloy ويخزنها Loki، ويمكن العثور على أي خطأ بمستواه أو بنصه.</p></div>
+  </div>
+  <p><a class="btn" href="https://github.com/ibrahim747865/todo-observability" data-en="View the code on GitHub">الكود على GitHub</a></p>
+</section>
+
+<section id="skills">
+  <h2 data-en="Tools I have worked with">أدوات عملت بها</h2>
+  <dl>
+    <div><dt data-en="Development">التطوير</dt><dd dir="ltr">Python, Flask, REST, pytest</dd></div>
+    <div><dt data-en="Packaging and delivery">التجهيز والنشر</dt><dd dir="ltr">Docker, Docker Compose, GitHub Actions, Git</dd></div>
+    <div><dt data-en="Observability">المراقبة</dt><dd dir="ltr">Prometheus, Grafana, Loki, Alloy</dd></div>
+  </dl>
+</section>
+
+<section id="contact">
+  <h2 data-en="Get in touch">تواصل معي</h2>
+  <p class="lead" data-en="You can find me and my code on GitHub.">تجدني وتجد أعمالي على GitHub.</p>
+  <p><a class="btn" href="https://github.com/ibrahim747865" dir="ltr">github.com/ibrahim747865</a></p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
